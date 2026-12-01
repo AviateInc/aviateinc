@@ -1,16 +1,12 @@
-
+import HeroComponent from "../components/home/Hero";
 import CallToAction from "../components/home/CallToAction";
 import SolutionsProvider from "../components/home/SolutionsProvider";
 
 export default function HomePage() {
     return (
         <>
-            <section className="bg-amber-500 p-10">
-                Section 1
-            </section>
-
+            <HeroComponent />
             <CallToAction />
-            
             <section className="bg-white p-10">
                 Section 3
             </section>
