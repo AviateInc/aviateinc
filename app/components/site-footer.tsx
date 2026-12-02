@@ -1,8 +1,25 @@
 import Link from "next/link";
 import BrandLogo from "./brand-logo";
+import Image from "next/image";
+import dvbe from "../../public/DVBE_1792472.png";
+import hubzone from "../../public/hubzone.png";
+import naspo from "../../public/naspo-logo.svg";
+import sdvosb from "../../public/SDVOSB.png";
+import gsa from "../../public/NewGSALogo.png";
 
 const year = new Date().getFullYear();
 
+const footerLogos = [
+    {
+        name: "DVBE",
+        image: dvbe,
+        alt: "California Disabled Veteran Business Enterprise, supplier 1792472",
+    },
+    { name: "HUBZone", image: hubzone, alt: "HUBZone" },
+    { name: "NASPO", image: naspo, alt: "National Association of State Procurement Officials" },
+    { name: "SDVOSB", image: sdvosb, alt: "Service-Disabled Veteran-Owned Small Business" },
+    { name: "GSA", image: gsa, alt: "GSA" },
+];
 export default function SiteFooter() {
     return (
         <footer className="bg-[#101c24] py-8 text-[#b6c5d0]">
@@ -78,6 +95,31 @@ export default function SiteFooter() {
                         Sacramento, CA 95834
                     </span>
                 </address>
+            </div>
+            <div className="mx-auto w-[calc(100%_-_3rem)] max-w-[1200px] border-t border-[#304552] pt-6 pb-8 max-md:w-[calc(100%_-_2.5rem)] max-md:max-w-[600px]">
+                <h2 className="mb-5 text-sm font-semibold tracking-[.12em] text-[#e3c263] uppercase">
+                    Certifications &amp; procurement programs
+                </h2>
+                <ul
+                    className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
+                    aria-label="Certifications and procurement programs"
+                >
+                    {footerLogos.map(({ name, image, alt }) => (
+                        <li key={name}>
+                            <div className="flex h-32 items-center justify-center rounded-md bg-white p-4">
+                                <Image
+                                    src={image}
+                                    alt={alt}
+                                    className="h-full w-full object-contain"
+                                    sizes="(min-width: 1024px) 190px, (min-width: 640px) 160px, 40vw"
+                                />
+                            </div>
+                            <p className="mt-3 text-center text-sm font-medium text-[#c5d1d9]">
+                                {name}
+                            </p>
+                        </li>
+                    ))}
+                </ul>
             </div>
             <div className="mx-auto w-[calc(100%_-_3rem)] max-w-[1200px] max-md:w-[calc(100%_-_2.5rem)] max-md:max-w-[600px] flex flex-wrap items-center justify-between gap-6 border-t border-[#304552] pt-6 text-[.8125rem] max-md:flex-col max-md:items-start">
                 <p>© {year} Aviate Enterprises, Inc.</p>
