@@ -1,36 +1,19 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aviate Enterprises, Inc.
 
-## Getting Started
+Next.js website for Aviate Enterprises, Inc., with responsive Tailwind layouts, saved light/dark/system themes, a takeoff splash on full reloads, partner logos, and embedded Stormbags demonstrations.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Use Node.js 24 and install dependencies with `npm ci`. Start the app with `npm run dev`, then open <http://localhost:3000>.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run lint` checks ESLint with zero warnings and Prettier formatting. `npm run lint:fix` applies fixes and formatting. `npm run typecheck` checks TypeScript. `npm run build` creates the normal Next.js production build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## GitHub Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The GitHub Actions workflow in `.github/workflows/pages.yml` checks and publishes the website whenever `main` is updated. It can also be started manually from the repository’s Actions tab. Repository Settings → Pages must use **GitHub Actions** as its publishing source.
 
-## Learn More
+The project site is <https://aviateinc.github.io/aviateinc/>. `npm run build:pages` generates its static files in `out/`, with the `/aviateinc` base path, directory-style routes, static images, and `.nojekyll`. Generated output is ignored by Git. The workflow deploys that output as a Pages artifact.
 
-To learn more about Next.js, take a look at the following resources:
+For a different repository name, set `PAGES_BASE_PATH` before building; the workflow derives this value from the repository automatically. A domain served at its root requires `PAGES_BASE_PATH` to be an empty string and separate domain configuration.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Themes, the splash screen, and videos work in the browser. Quote requests prepare an email draft for the visitor to send through their email app; there is no server-side form submission service in the Pages export. The quote page also links to Aviate’s existing live form.

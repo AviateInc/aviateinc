@@ -2,26 +2,35 @@ import Link from "next/link";
 
 export default function CallToAction() {
     return (
-        <section className="bg-zinc-800 p-10 flex flex-col items-center justify-center">
-            <div className="max-w-6xl text-center">
-                <h1 className="text-[#d4af37] text-5xl text-center font-bold">
-                    WE KNOW GOVERNMENT CONTRACTING
-                </h1>
-                <p className="text-center mt-8 font-semibold">
-                    Our team knows you have deadlines to meet and missions to accomplish.
-                </p>
-                <p className="text-center mt-8 font-semibold">
-                    Aviate Enterprises, Inc. proudly supports agency contracts as a fully certified Federal Service-Disabled-Veteran-Owned-Small Business <strong className="text-[#d4af37]">SDVOSB</strong> , State Disabled-Veteran-Owned-Enterprise <strong className="text-[#d4af37]">DVBE</strong> , and <strong className="text-[#d4af37]">HUBZone</strong> certified.
-                </p>
-                <h3 className="text-[#d4af37] text-center font-bold text-2xl mt-8">
-                    OUR EXPERTS ARE HERE TO HELP
-                </h3>
-                
-                <Link href="/request-a-quote">
-                    <button className="bg-[#d4af37] text-black font-bold mt-8 py-2 px-4 rounded-2xl hover:bg-[#b8860b] hover:text-zinc-700 cursor-pointer hover:scale-105 transition-all duration-700">
-                        Request a Quote
-                    </button>
-                </Link>
+        <section className="bg-[#101c24] py-16 text-slate-50 max-md:py-12">
+            <div className="mx-auto w-[calc(100%_-_3rem)] max-w-[1200px] max-md:w-[calc(100%_-_2.5rem)] max-md:max-w-[600px] grid grid-cols-2 items-start gap-20 max-md:grid-cols-1 max-md:gap-8">
+                <div className="text-base leading-[1.9] text-[#becdd7] [&>p+p]:mt-4">
+                    <p className="mb-4 text-sm font-[650] leading-[1.6] tracking-[.14em] uppercase text-[#e3c263]">
+                        Experience that works for you
+                    </p>
+                    <h2 className="text-[clamp(2rem,3vw,2.75rem)] font-[550] leading-[1.2] tracking-[-.04em] text-slate-50">
+                        We know government
+                        <br />
+                        contracting.
+                    </h2>
+                </div>
+                <div className="text-base leading-[1.9] text-[#becdd7] [&>p+p]:mt-4">
+                    <p>
+                        Your team has deadlines to meet and missions to accomplish. Our experts are
+                        here to help.
+                    </p>
+                    <p>
+                        Aviate Enterprises, Inc. supports agency contracts as a certified
+                        Service-Disabled Veteran-Owned Small Business (SDVOSB), Disabled Veteran
+                        Business Enterprise (DVBE), and HUBZone business.
+                    </p>
+                    <Link
+                        href="/gsa"
+                        className="inline-block text-[.9375rem] font-[650] text-[#e3c263] underline decoration-1 underline-offset-[6px] hover:decoration-2 mt-6"
+                    >
+                        Explore GSA &amp; CMAS
+                    </Link>
+                </div>
             </div>
         </section>
     );

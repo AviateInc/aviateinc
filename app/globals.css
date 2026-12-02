@@ -1,27 +1,129 @@
 @import "tailwindcss";
 @plugin "daisyui";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    color-scheme: light;
+    --page: #f8fafb;
+    --surface: #ffffff;
+    --surface-soft: #eef2f5;
+    --ink: #142b3b;
+    --muted: #4b6170;
+    --line: #d7e0e6;
+    --accent: #806113;
+    --gold: #d4af37;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #101c24;
+    --surface: #14252f;
+    --surface-soft: #1a2e3b;
+    --ink: #f1f5f9;
+    --muted: #b6c5d0;
+    --line: #304552;
+    --accent: #e3c263;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --page: #101c24;
+        --surface: #14252f;
+        --surface-soft: #1a2e3b;
+        --ink: #f1f5f9;
+        --muted: #b6c5d0;
+        --line: #304552;
+        --accent: #e3c263;
+    }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+    --color-page: var(--page);
+    --color-background: var(--page);
+    --color-surface: var(--surface);
+    --color-surface-soft: var(--surface-soft);
+    --color-ink: var(--ink);
+    --color-foreground: var(--ink);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-accent: var(--accent);
+    --color-gold: var(--gold);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+    --animate-takeoff: takeoff 3.2s ease-in both;
+    --animate-splash-progress: splash-progress 3.5s linear both;
+    --animate-splash-reveal: splash-reveal 0.3s ease-out;
+
+    @keyframes takeoff {
+        0% {
+            opacity: 0;
+            transform: translateX(-80px);
+        }
+        20% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        50% {
+            opacity: 1;
+            transform: translate(100px, -10px) rotate(-5deg);
+        }
+        100% {
+            opacity: 0;
+            transform: translate(650px, -250px) rotate(-20deg);
+        }
+    }
+
+    @keyframes splash-progress {
+        from {
+            transform: scaleX(0);
+        }
+        to {
+            transform: scaleX(1);
+        }
+    }
+
+    @keyframes splash-reveal {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 2rem;
+    }
+    body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    }
+    a,
+    button,
+    select,
+    summary {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+    :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+    }
+    section[id] {
+        scroll-margin-top: 2rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
 }
